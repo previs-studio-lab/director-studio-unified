@@ -1,0 +1,2339 @@
+{
+  "version": 2,
+  "coordSystem": "z-up",
+  "aspect": "16:9",
+  "renderPass": "beauty",
+  "cameras": [
+    {
+      "id": "cam-1",
+      "name": "CAM1",
+      "position": [
+        1.1,
+        1.55,
+        -0.8
+      ],
+      "target": [
+        3.2,
+        1.15,
+        -5
+      ],
+      "fov": 48,
+      "roll": 0,
+      "aperture": 2.8,
+      "motion": "none",
+      "motionSpeed": 0.25,
+      "motionAmp": 0.6,
+      "color": "#ef4444",
+      "paths": []
+    },
+    {
+      "id": "cam-2",
+      "name": "CAM2",
+      "position": [
+        -0.8,
+        1.55,
+        -2.3
+      ],
+      "target": [
+        -2.8,
+        1,
+        -5.5
+      ],
+      "fov": 50,
+      "roll": 0,
+      "aperture": 2.8,
+      "motion": "none",
+      "motionSpeed": 0.25,
+      "motionAmp": 0.6,
+      "color": "#f97316",
+      "paths": []
+    },
+    {
+      "id": "cam-3",
+      "name": "CAM3",
+      "position": [
+        0,
+        14.5,
+        8.5
+      ],
+      "target": [
+        0,
+        0.5,
+        -0.5
+      ],
+      "fov": 46,
+      "roll": 0,
+      "aperture": 8,
+      "motion": "none",
+      "motionSpeed": 0.25,
+      "motionAmp": 0.6,
+      "color": "#eab308",
+      "paths": []
+    }
+  ],
+  "activeCameraId": "cam-1",
+  "lights": [
+    {
+      "id": "light-key",
+      "name": "主光 (Key)",
+      "color": "#fff3e0",
+      "intensity": 3.4,
+      "position": [
+        -8.5,
+        6.5,
+        -6.5
+      ],
+      "enabled": true,
+      "quality": "soft",
+      "lightType": "directional"
+    },
+    {
+      "id": "light-fill",
+      "name": "補光 (Fill)",
+      "color": "#b7d4ff",
+      "intensity": 1.4,
+      "position": [
+        7.5,
+        5.5,
+        4.5
+      ],
+      "enabled": true,
+      "quality": "soft",
+      "lightType": "directional"
+    },
+    {
+      "id": "light-rim",
+      "name": "輪廓光 (Rim)",
+      "color": "#fde68a",
+      "intensity": 1.6,
+      "position": [
+        2,
+        7,
+        -9.5
+      ],
+      "enabled": true,
+      "quality": "medium",
+      "lightType": "directional"
+    }
+  ],
+  "ambientLight": {
+    "color": "#cbd5e1",
+    "intensity": 0.65
+  },
+  "envIntensity": 0.7,
+  "backdrop": {
+    "mode": "studio",
+    "color": "#1a1f2c",
+    "fogEnabled": false,
+    "fogColor": "#1a1f2c",
+    "fogDensity": 0.04,
+    "imageName": "",
+    "hdriName": ""
+  },
+  "timeline": {
+    "duration": 10,
+    "fps": 30,
+    "useCuts": true,
+    "cuts": [
+      {
+        "id": "cut-1",
+        "time": 0,
+        "cameraId": "cam-1"
+      }
+    ],
+    "keyframes": []
+  },
+  "objects": [
+    {
+      "id": "grp-201",
+      "parentId": null,
+      "name": "🪵 室內地板 (300cm樓高基準)",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#8b7355",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-202",
+      "parentId": "grp-201",
+      "name": "臥室木地板",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#6e5b48",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.625,
+        0,
+        -4.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        6.6667,
+        0.04,
+        6.6667
+      ]
+    },
+    {
+      "id": "obj-203",
+      "parentId": "grp-201",
+      "name": "客廳與餐廳地板",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#7a6855",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        2.625,
+        0,
+        -1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        6.6667,
+        0.04,
+        15.4667
+      ]
+    },
+    {
+      "id": "obj-204",
+      "parentId": "grp-201",
+      "name": "浴室磁磚地板",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#4b5563",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -1.21,
+        0,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.9333,
+        0.04,
+        4.8
+      ]
+    },
+    {
+      "id": "obj-205",
+      "parentId": "grp-201",
+      "name": "廚房磁磚地板",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#525b68",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.16,
+        0,
+        4.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        5.4667,
+        0.04,
+        6.1333
+      ]
+    },
+    {
+      "id": "grp-206",
+      "parentId": null,
+      "name": "🧱 北牆 (上牆含客廳大窗)",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#94a3b8",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-207",
+      "parentId": "grp-206",
+      "name": "北牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.2625,
+        0,
+        -6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        8.1667,
+        4,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-208",
+      "parentId": "grp-206",
+      "name": "北牆-窗下牆",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        2.65,
+        0,
+        -6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        4.9333,
+        1.2,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-209",
+      "parentId": "grp-206",
+      "name": "北牆-門窗上楣",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        2.65,
+        2.4,
+        -6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        4.9333,
+        0.8,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-210",
+      "parentId": "grp-206",
+      "name": "北牆-窗框玻璃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#38bdf8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        2.65,
+        0.9,
+        -6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        4.9333,
+        2,
+        0.0533
+      ]
+    },
+    {
+      "id": "obj-211",
+      "parentId": "grp-206",
+      "name": "北牆-段2",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        4.9125,
+        0,
+        -6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.1,
+        4,
+        0.2667
+      ]
+    },
+    {
+      "id": "grp-212",
+      "parentId": null,
+      "name": "🧱 東牆 (右牆含大門 - 拍客廳可隱藏)",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#94a3b8",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-213",
+      "parentId": "grp-212",
+      "name": "東牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        5.225,
+        0,
+        -4.075
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        4,
+        7.2667
+      ]
+    },
+    {
+      "id": "obj-214",
+      "parentId": "grp-212",
+      "name": "東牆-門窗上楣",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        5.225,
+        2.15,
+        -0.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        1.1333,
+        1.3333
+      ]
+    },
+    {
+      "id": "obj-215",
+      "parentId": "grp-212",
+      "name": "東牆-段2",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        5.225,
+        0,
+        2.325
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        4,
+        7.1333
+      ]
+    },
+    {
+      "id": "grp-216",
+      "parentId": null,
+      "name": "🧱 南牆 (下牆含廚房窗 - 可隱藏)",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#94a3b8",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-217",
+      "parentId": "grp-216",
+      "name": "餐廳南牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        2.6,
+        0,
+        4.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        7.2667,
+        4,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-218",
+      "parentId": "grp-216",
+      "name": "廚房南牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -3.9,
+        0,
+        6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.0667,
+        4,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-219",
+      "parentId": "grp-216",
+      "name": "廚房南牆-窗下牆",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.2,
+        0,
+        6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        3.4667,
+        1.2667,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-220",
+      "parentId": "grp-216",
+      "name": "廚房南牆-門窗上楣",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.2,
+        2.35,
+        6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        3.4667,
+        0.8667,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-221",
+      "parentId": "grp-216",
+      "name": "廚房南牆-窗框玻璃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#38bdf8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.2,
+        0.95,
+        6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        3.4667,
+        1.8667,
+        0.0533
+      ]
+    },
+    {
+      "id": "obj-222",
+      "parentId": "grp-216",
+      "name": "廚房南牆-段2",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -0.3875,
+        0,
+        6.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.3667,
+        4,
+        0.2667
+      ]
+    },
+    {
+      "id": "grp-223",
+      "parentId": null,
+      "name": "🧱 西牆 (左牆含臥室/浴室窗 - 可隱藏)",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#94a3b8",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-224",
+      "parentId": "grp-223",
+      "name": "臥室西牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -5.225,
+        0,
+        -6.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        4,
+        0.9333
+      ]
+    },
+    {
+      "id": "obj-225",
+      "parentId": "grp-223",
+      "name": "臥室西牆-窗下牆",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -5.225,
+        0,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        1.2,
+        5.2
+      ]
+    },
+    {
+      "id": "obj-226",
+      "parentId": "grp-223",
+      "name": "臥室西牆-門窗上楣",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -5.225,
+        2.4,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        0.8,
+        5.2
+      ]
+    },
+    {
+      "id": "obj-227",
+      "parentId": "grp-223",
+      "name": "臥室西牆-窗框玻璃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#38bdf8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -5.225,
+        0.9,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.0533,
+        2,
+        5.2
+      ]
+    },
+    {
+      "id": "obj-228",
+      "parentId": "grp-223",
+      "name": "臥室西牆-段2",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -5.225,
+        0,
+        -1.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        4,
+        0.8
+      ]
+    },
+    {
+      "id": "obj-229",
+      "parentId": "grp-223",
+      "name": "浴室西牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.35,
+        0,
+        -1.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        4,
+        1.4667
+      ]
+    },
+    {
+      "id": "obj-230",
+      "parentId": "grp-223",
+      "name": "浴室西牆-窗下牆",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.35,
+        0,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        1.6,
+        2
+      ]
+    },
+    {
+      "id": "obj-231",
+      "parentId": "grp-223",
+      "name": "浴室西牆-門窗上楣",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.35,
+        2.3,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        0.9333,
+        2
+      ]
+    },
+    {
+      "id": "obj-232",
+      "parentId": "grp-223",
+      "name": "浴室西牆-窗框玻璃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#38bdf8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.35,
+        1.2,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.0533,
+        1.4667,
+        2
+      ]
+    },
+    {
+      "id": "obj-233",
+      "parentId": "grp-223",
+      "name": "浴室西牆-段2",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.35,
+        0,
+        1.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        4,
+        1.8667
+      ]
+    },
+    {
+      "id": "obj-234",
+      "parentId": "grp-223",
+      "name": "廚房西牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -4.2,
+        0,
+        4.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2667,
+        4,
+        6.4
+      ]
+    },
+    {
+      "id": "grp-235",
+      "parentId": null,
+      "name": "🧱 室內隔間牆 (含臥室/浴室/廚房門洞)",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#cbd5e1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-236",
+      "parentId": "grp-235",
+      "name": "臥室南隔牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.5625,
+        0,
+        -1.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        6.8333,
+        4,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-237",
+      "parentId": "grp-235",
+      "name": "浴室廚房隔牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.1,
+        0,
+        2.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        5.6,
+        4,
+        0.2667
+      ]
+    },
+    {
+      "id": "obj-238",
+      "parentId": "grp-235",
+      "name": "中央主隔牆-段1",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0,
+        0,
+        -4.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3333,
+        4,
+        5.4667
+      ]
+    },
+    {
+      "id": "obj-239",
+      "parentId": "grp-235",
+      "name": "中央主隔牆-門窗上楣",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0,
+        2.1,
+        -2.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3333,
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "id": "obj-240",
+      "parentId": "grp-235",
+      "name": "中央主隔牆-段2",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0,
+        0,
+        -1.675
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3333,
+        4,
+        0.3333
+      ]
+    },
+    {
+      "id": "obj-241",
+      "parentId": "grp-235",
+      "name": "中央主隔牆-門窗上楣",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0,
+        2.1,
+        -1.125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3333,
+        1.2,
+        1.1333
+      ]
+    },
+    {
+      "id": "obj-242",
+      "parentId": "grp-235",
+      "name": "中央主隔牆-段3",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0,
+        0,
+        0.775
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3333,
+        4,
+        3.9333
+      ]
+    },
+    {
+      "id": "obj-243",
+      "parentId": "grp-235",
+      "name": "中央主隔牆-門窗上楣",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0,
+        2.1,
+        2.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3333,
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "id": "obj-244",
+      "parentId": "grp-235",
+      "name": "中央主隔牆-段4",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cfd6e0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0,
+        0,
+        4.975
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.3333,
+        4,
+        4.8667
+      ]
+    },
+    {
+      "id": "grp-245",
+      "parentId": null,
+      "name": "🛏️ 臥室家具",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#60a5fa",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-246",
+      "parentId": "grp-245",
+      "name": "雙人床底座",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cbd5e1",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.55,
+        0.03,
+        -5.65
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.4,
+        0.64,
+        2.8
+      ]
+    },
+    {
+      "id": "obj-247",
+      "parentId": "grp-245",
+      "name": "床頭板",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#94a3b8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.55,
+        0.51,
+        -6.65
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.4667,
+        0.8667,
+        0.1333
+      ]
+    },
+    {
+      "id": "obj-248",
+      "parentId": "grp-245",
+      "name": "左枕頭",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#f8fafc",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.95,
+        0.51,
+        -6.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8667,
+        0.1867,
+        0.5333
+      ]
+    },
+    {
+      "id": "obj-249",
+      "parentId": "grp-245",
+      "name": "右枕頭",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#f8fafc",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.15,
+        0.51,
+        -6.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8667,
+        0.1867,
+        0.5333
+      ]
+    },
+    {
+      "id": "obj-250",
+      "parentId": "grp-245",
+      "name": "左床頭櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#e2e8f0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -3.75,
+        0.03,
+        -6.48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6933,
+        0.6933,
+        0.64
+      ]
+    },
+    {
+      "id": "obj-251",
+      "parentId": "grp-245",
+      "name": "右床頭櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#e2e8f0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -1.35,
+        0.03,
+        -6.48
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6933,
+        0.6933,
+        0.64
+      ]
+    },
+    {
+      "id": "obj-252",
+      "parentId": "grp-245",
+      "name": "大衣櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#e5e7eb",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -0.46,
+        0.03,
+        -5.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8267,
+        3.1333,
+        3.8667
+      ]
+    },
+    {
+      "id": "obj-253",
+      "parentId": "grp-245",
+      "name": "書桌",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cbd5e1",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -4.75,
+        0.03,
+        -3.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.9067,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "obj-254",
+      "parentId": "grp-245",
+      "name": "書桌椅",
+      "type": "prop",
+      "propKey": "chair",
+      "visible": true,
+      "color": "#64748b",
+      "roughness": 0.6,
+      "metalness": 0.1,
+      "position": [
+        -4.05,
+        0.03,
+        -3.35
+      ],
+      "rotation": [
+        0,
+        -1.5708,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-255",
+      "parentId": "grp-245",
+      "name": "書櫃 (左)",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#d6d3d1",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -4.1,
+        0.03,
+        -2.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.1333,
+        2.4667,
+        0.48
+      ]
+    },
+    {
+      "id": "obj-256",
+      "parentId": "grp-245",
+      "name": "書櫃 (右)",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#d6d3d1",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2.45,
+        0.03,
+        -2.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.1333,
+        2.4667,
+        0.48
+      ]
+    },
+    {
+      "id": "grp-257",
+      "parentId": null,
+      "name": "🛋️ 客廳與餐廳家具",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#f59e0b",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-258",
+      "parentId": "grp-257",
+      "name": "電視櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#475569",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0.42,
+        0.03,
+        -5.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.64,
+        0.64,
+        3.0667
+      ]
+    },
+    {
+      "id": "obj-259",
+      "parentId": "grp-257",
+      "name": "大電視螢幕",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#0f172a",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0.24,
+        0.75,
+        -5.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.1067,
+        1.2667,
+        2.2
+      ]
+    },
+    {
+      "id": "obj-260",
+      "parentId": "grp-257",
+      "name": "三人沙發座墊",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cbd5e1",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        4.58,
+        0.03,
+        -5.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.2267,
+        0.5867,
+        3.2667
+      ]
+    },
+    {
+      "id": "obj-261",
+      "parentId": "grp-257",
+      "name": "沙發靠背",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#94a3b8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        4.95,
+        0.47,
+        -5.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2933,
+        0.6133,
+        3.2667
+      ]
+    },
+    {
+      "id": "obj-262",
+      "parentId": "grp-257",
+      "name": "茶几",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#5c3317",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        3.25,
+        0.03,
+        -5.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.1333,
+        0.56,
+        1.8
+      ]
+    },
+    {
+      "id": "obj-263",
+      "parentId": "grp-257",
+      "name": "立燈底座",
+      "type": "prop",
+      "propKey": "cylinder",
+      "visible": true,
+      "color": "#334155",
+      "roughness": 0.55,
+      "metalness": 0.15,
+      "position": [
+        4.25,
+        0.03,
+        -3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5526,
+        0.0667,
+        0.5526
+      ]
+    },
+    {
+      "id": "obj-264",
+      "parentId": "grp-257",
+      "name": "立燈燈柱",
+      "type": "prop",
+      "propKey": "cylinder",
+      "visible": true,
+      "color": "#94a3b8",
+      "roughness": 0.55,
+      "metalness": 0.15,
+      "position": [
+        4.25,
+        0.09,
+        -3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.0658,
+        1.7222,
+        0.0658
+      ]
+    },
+    {
+      "id": "obj-265",
+      "parentId": "grp-257",
+      "name": "立燈燈罩",
+      "type": "prop",
+      "propKey": "cylinder",
+      "visible": true,
+      "color": "#fde68a",
+      "roughness": 0.55,
+      "metalness": 0.15,
+      "position": [
+        4.25,
+        1.55,
+        -3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6842,
+        0.3556,
+        0.6842
+      ]
+    },
+    {
+      "id": "obj-266",
+      "parentId": "grp-257",
+      "name": "客廳雪櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cbd5e1",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        0.55,
+        0.03,
+        0.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        2.4267,
+        1.0933
+      ]
+    },
+    {
+      "id": "obj-267",
+      "parentId": "grp-257",
+      "name": "餐桌",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#94a3b8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        3,
+        0.03,
+        2.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.2,
+        1.0133,
+        1.2667
+      ]
+    },
+    {
+      "id": "obj-268",
+      "parentId": "grp-257",
+      "name": "餐椅 1",
+      "type": "prop",
+      "propKey": "chair",
+      "visible": true,
+      "color": "#64748b",
+      "roughness": 0.6,
+      "metalness": 0.1,
+      "position": [
+        2.58,
+        0.03,
+        2.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-269",
+      "parentId": "grp-257",
+      "name": "餐椅 2",
+      "type": "prop",
+      "propKey": "chair",
+      "visible": true,
+      "color": "#64748b",
+      "roughness": 0.6,
+      "metalness": 0.1,
+      "position": [
+        3.42,
+        0.03,
+        2.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-270",
+      "parentId": "grp-257",
+      "name": "餐椅 3",
+      "type": "prop",
+      "propKey": "chair",
+      "visible": true,
+      "color": "#64748b",
+      "roughness": 0.6,
+      "metalness": 0.1,
+      "position": [
+        2.58,
+        0.03,
+        3.62
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-271",
+      "parentId": "grp-257",
+      "name": "餐椅 4",
+      "type": "prop",
+      "propKey": "chair",
+      "visible": true,
+      "color": "#64748b",
+      "roughness": 0.6,
+      "metalness": 0.1,
+      "position": [
+        3.42,
+        0.03,
+        3.62
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-272",
+      "parentId": "grp-257",
+      "name": "鞋櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#a8a29e",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        4.86,
+        0.03,
+        0.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6,
+        1.4667,
+        2.0667
+      ]
+    },
+    {
+      "id": "obj-273",
+      "parentId": "grp-257",
+      "name": "酒櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#94a3b8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        4.86,
+        0.03,
+        3.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.64,
+        2.8667,
+        3.8
+      ]
+    },
+    {
+      "id": "grp-274",
+      "parentId": null,
+      "name": "🛁 浴室設備",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#38bdf8",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-275",
+      "parentId": "grp-274",
+      "name": "洗手台櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#94a3b8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -1.92,
+        0.03,
+        -0.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.7467,
+        1.0933,
+        1.6667
+      ]
+    },
+    {
+      "id": "obj-276",
+      "parentId": "grp-274",
+      "name": "馬桶水箱",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#e2e8f0",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -0.28,
+        0.03,
+        0.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.32,
+        1.0933,
+        0.56
+      ]
+    },
+    {
+      "id": "obj-277",
+      "parentId": "grp-274",
+      "name": "馬桶座",
+      "type": "prop",
+      "propKey": "cylinder",
+      "visible": true,
+      "color": "#cbd5e1",
+      "roughness": 0.55,
+      "metalness": 0.15,
+      "position": [
+        -0.58,
+        0.03,
+        0.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5526,
+        0.4667,
+        0.5526
+      ]
+    },
+    {
+      "id": "obj-278",
+      "parentId": "grp-274",
+      "name": "浴缸",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#475569",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -1.18,
+        0.03,
+        1.52
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.5067,
+        0.7733,
+        1.0933
+      ]
+    },
+    {
+      "id": "grp-279",
+      "parentId": null,
+      "name": "🍳 廚房設備",
+      "type": "group",
+      "visible": true,
+      "collapsed": true,
+      "color": "#22c55e",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obj-280",
+      "parentId": "grp-279",
+      "name": "廚房雪櫃",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#cbd5e1",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -3.68,
+        0.03,
+        2.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.04,
+        2.4667,
+        1.0933
+      ]
+    },
+    {
+      "id": "obj-281",
+      "parentId": "grp-279",
+      "name": "L型流理台 (左段)",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#94a3b8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -3.72,
+        0.03,
+        4.95
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.96,
+        1.1467,
+        4.4
+      ]
+    },
+    {
+      "id": "obj-282",
+      "parentId": "grp-279",
+      "name": "三口瓦斯爐",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#1e293b",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -3.7,
+        0.89,
+        4.65
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.7467,
+        0.0667,
+        1.2667
+      ]
+    },
+    {
+      "id": "obj-283",
+      "parentId": "grp-279",
+      "name": "L型流理台 (南段)",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#94a3b8",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -1.75,
+        0.03,
+        6.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        4.3333,
+        1.1467,
+        0.96
+      ]
+    },
+    {
+      "id": "obj-284",
+      "parentId": "grp-279",
+      "name": "廚房水槽",
+      "type": "prop",
+      "propKey": "box",
+      "visible": true,
+      "color": "#334155",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "position": [
+        -2,
+        0.89,
+        6.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        0.0533,
+        0.64
+      ]
+    },
+    {
+      "id": "obj-285",
+      "parentId": null,
+      "name": "人偶 1 (紅 · 1.70m)",
+      "type": "mannequin",
+      "visible": true,
+      "color": "#ef4444",
+      "roughness": 0.38,
+      "metalness": 0.14,
+      "pose": "stand",
+      "position": [
+        2.2,
+        0.03,
+        -4.6
+      ],
+      "rotation": [
+        0,
+        -0.45,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "paths": []
+    }
+  ]
+}

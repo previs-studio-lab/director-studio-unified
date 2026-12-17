@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Director Studio Unified v2.0 — 3D 導演台與多人動作版</title>
+  <link rel="stylesheet" href="./css/studio.css" />
+  <link rel="stylesheet" href="./css/promptStudio.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/",
+        "three/examples/jsm/": "./vendor/three/addons/",
+        "@pixiv/three-vrm": "./vendor/three-vrm/three-vrm.module.min.js",
+        "mp4-muxer": "./vendor/mp4-muxer/mp4-muxer.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app" class="studio-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">3D</div>
+        <div class="brand-text">
+          <span class="brand-title">3D 導演台 Pro 2.0</span>
+          <span class="brand-sub">UNIFIED STUDIO · V2</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="segmented" id="workspace-mode-switch" title="切換工作焦點（共用同一場景）">
+          <button data-wmode="director" class="active">🎬 排戲匯出</button>
+          <button data-wmode="prompt">📝 光影提示詞</button>
+        </div>
+
+        <div class="segmented" id="view-mode-switch" title="切換視角 (快捷鍵 V)">
+          <button data-mode="director" class="active">🎥 導演視角</button>
+          <button data-mode="program">📺 成片機位</button>
+        </div>
+
+        <details class="topbar-settings-menu" id="topbar-view-settings">
+          <summary class="btn btn-ghost topbar-settings-btn" title="畫面比例、算圖通道與空間規模設定">⚙️ 畫面設定</summary>
+          <div class="topbar-settings-popover">
+            <label class="topbar-setting-row">
+              <span>畫面比例</span>
+              <select id="aspect-select" class="compact-select" title="畫面比例">
+                <option value="16:9">16:9 寬銀幕</option>
+                <option value="9:16">9:16 直式短片</option>
+                <option value="1:1">1:1 方形</option>
+                <option value="2.35:1">2.35:1 電影寬幅</option>
+                <option value="4:3">4:3 經典</option>
+              </select>
+            </label>
+            <label class="topbar-setting-row">
+              <span>算圖通道</span>
+              <select id="pass-select" class="compact-select" title="算圖通道 (可輸出 AI 深度/法線參考)">
+                <option value="beauty">✨ 成片渲染</option>
+                <option value="clay">🗿 白模黏土</option>
+                <option value="depth">🌫 深度圖 Depth</option>
+                <option value="normal">🌈 法線圖 Normal</option>
+                <option value="wireframe">🕸 線框模式</option>
+              </select>
+            </label>
+            <label class="topbar-setting-row">
+              <span>空間規模</span>
+              <select id="stage-scale-select" class="compact-select" title="切換空間規模（室內 1:1 / 街道公路 1:10 / 城市大場景 1:100）">
+                <option value="1" selected>📐 空間 1:1 (室內)</option>
+                <option value="10">📐 空間 1:10 (街道公路)</option>
+                <option value="100">📐 空間 1:100 (大場景)</option>
+              </select>
+            </label>
+            <label class="topbar-setting-row" title="降低陰影貼圖至 1024、解析度倍率鎖定 1x，減少筆電內顯發熱與掉幀">
+              <span>💻 筆電輕量模式</span>
+              <input type="checkbox" id="laptop-mode-toggle" />
+            </label>
+            <label class="topbar-setting-row" data-i18n-skip="true" title="Switch UI Language / 切換介面語言">
+              <span>🌐 Language / 語言</span>
+              <select id="lang-select" class="compact-select" data-i18n-skip="true">
+                <option value="zh">繁體中文</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-undo" class="btn btn-ghost" title="還原上一步 (Ctrl+Z)" disabled>↩ 還原</button>
+        <button id="btn-redo" class="btn btn-ghost" title="重做下一步 (Ctrl+Y)" disabled>↪ 重做</button>
+        <div class="divider-v"></div>
+        <button id="btn-save-project" class="btn btn-ghost" title="儲存場景專案 JSON">💾 存檔</button>
+        <button id="btn-load-project" class="btn btn-ghost" title="讀取場景專案 JSON">📂 讀檔</button>
+        <div class="divider-v"></div>
+        <button id="btn-ai-director" class="btn btn-accent" title="呼叫本機 Ollama 模型（如 gemma4:26b）直接文字/看圖生成 3D 場景與走位">🤖 AI 排戲</button>
+        <button id="btn-storyboard" class="btn btn-secondary" title="一鍵匯出全機位／時間軸中英分鏡表">📋 分鏡表</button>
+        <button id="btn-quick-png" class="btn btn-secondary" title="立即拍下高畫質 PNG">📷 拍 PNG</button>
+        <button id="btn-live-record" class="btn btn-record" title="即時切換機位並錄製 MP4">
+          <span class="rec-dot"></span><span id="live-rec-label">即時錄影</span>
+        </button>
+        <button id="btn-quick-mp4" class="btn btn-primary" title="時間軸逐幀算圖輸出高畫質 MP4">🎬 匯出 MP4</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Body -->
+    <div class="workspace">
+      <!-- Left Sidebar: Assets & Scene Outliner -->
+      <aside class="panel panel-left">
+        <div class="panel-section">
+          <div class="section-header">
+            <span>🎭 場景素材</span>
+            <div style="display:flex;gap:4px;">
+              <button id="btn-import-image" class="btn btn-xs btn-soft" title="匯入 JPG / 透明 PNG 圖片立牌，或透明動態 .GIF 特效（煙霧／火光／爆炸）">🖼️ 圖/GIF</button>
+              <button id="btn-import-model" class="btn btn-xs btn-accent" title="匯入 .glb / .gltf / .vrm">+ 模型</button>
+            </div>
+          </div>
+          <div class="quick-add-row" style="display:flex;gap:4px;">
+            <button id="btn-add-mannequin" class="btn btn-xs btn-soft" style="flex:1" title="新增簡約無手指人偶（七色自動循環）">🧍 簡約人偶</button>
+            <button id="btn-add-mannequin-fingers" class="btn btn-xs btn-accent" style="flex:1" title="新增五指關節人偶（支援一鍵手勢、手掌拿物與 Mixamo 手指）">🖐️ 五指人偶</button>
+          </div>
+          <div class="prop-grid" id="prop-grid"></div>
+          <div class="import-scale-row" title="一鍵加入常用電影白模剪影（車子／機車／吉他／手槍／幾何體）">
+            <label for="silhouette-prop-select">🚗 常用白模</label>
+            <select id="silhouette-prop-select" class="compact-select">
+              <option value="">＋ 選擇白模形狀...</option>
+            </select>
+          </div>
+          <div class="import-scale-row" title="一鍵加入免素材真 3D 體積特效（煙霧／黑氣／火焰爆炸／光點），精確同步時間軸與 MP4！">
+            <label for="vfx-preset-select">💨 3D 特效</label>
+            <select id="vfx-preset-select" class="compact-select">
+              <option value="">＋ 加入煙霧 / 火光...</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:4px;margin-top:4px;">
+            <button id="btn-open-extrude" class="btn btn-xs btn-soft" style="flex:1" title="在 2D 畫板隨手描出輪廓，一鍵擠出成 3D 白模物件（吉他／車身／道具皆適用）">✏️ 2D 轉 3D</button>
+            <button id="btn-open-code-model" class="btn btn-xs btn-accent" style="flex:1" title="貼上 DeepSeek / AI 寫的 Three.js 建模代碼，免開 Blender 0.1 秒生成 3D 白模！">🧩 AI 代碼建模</button>
+          </div>
+          <div class="import-scale-row" title="一鍵加入雙人劇情互動套組（含 Empty 控制點）">
+            <label for="pair-preset-select">🤝 雙人套組</label>
+            <select id="pair-preset-select" class="compact-select">
+              <option value="">＋ 選擇雙人互動...</option>
+            </select>
+          </div>
+          <div class="import-scale-row" title="匯入外部 .glb / .gltf / .vrm 模型時的預設尺寸基準">
+            <label for="import-scale-select">📏 匯入基準</label>
+            <select id="import-scale-select" class="compact-select">
+              <option value="match-mannequin" selected>人偶高 1.70m</option>
+              <option value="prop-medium">家具 0.90m</option>
+              <option value="prop-small">小物 0.35m</option>
+              <option value="scene-large">場景 3.40m</option>
+              <option value="original">1:1 原始公尺</option>
+            </select>
+          </div>
+          <div class="drop-hint-mini">支援拖曳 .glb / .gltf / .vrm / .hdr / 背景圖 到畫面</div>
+        </div>
+
+        <div class="panel-section outliner-section">
+          <div class="section-header">
+            <button id="btn-toggle-outliner-list" class="outliner-section-toggle" title="摺疊或展開「物件與角色」清單">
+              <span id="outliner-toggle-icon">▾</span>
+              <span>📋 物件與角色</span>
+            </button>
+            <button id="btn-collapse-all-obj" class="btn btn-xs btn-ghost" title="一鍵摺疊或展開所有已綁定的子母物件" disabled>📁 全收合</button>
+          </div>
+          <div id="outliner-objects-wrap" class="outliner-group">
+            <div class="outliner-label-row">
+              <span class="outliner-label">拖曳可排序或設子母層級</span>
+              <span id="outliner-sel-hint" class="outliner-sel-hint"></span>
+            </div>
+            <div class="outliner-obj-toolbar">
+              <button id="btn-group-obj" class="btn btn-xs btn-soft" title="將已選取的 2 個以上物件合併群組 (Ctrl+G)" disabled>📦 群組</button>
+              <button id="btn-ungroup-obj" class="btn btn-xs btn-soft" title="解除目前選取群組 (Ctrl+Shift+G)" disabled>🔓 解群組</button>
+              <button id="btn-dup-obj" class="btn btn-xs btn-soft" title="複製目前選取的物件或群組 (Ctrl+D)" disabled>❐ 複製</button>
+            </div>
+            <div id="outliner-objects" class="outliner-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Viewport + Live Switcher + Timeline -->
+      <main class="center-column">
+        <div class="viewport-wrap" id="viewport-wrap">
+          <canvas id="viewport-canvas"></canvas>
+
+          <!-- Collapsible Left/Right Sidebar Edge Toggles (great for iPad & smaller screens) -->
+          <button id="btn-toggle-left-panel" class="panel-edge-toggle edge-left" title="收合／展開左側素材與大綱面板">◀</button>
+          <button id="btn-toggle-right-panel" class="panel-edge-toggle edge-right" title="收合／展開右側屬性面板">▶</button>
+
+          <!-- Top-left floating gizmo & overlay controls -->
+          <div class="viewport-toolbar">
+            <div class="pill-group" id="gizmo-mode-group">
+              <button data-gizmo="translate" class="active" title="移動 (W)">移動 W</button>
+              <button data-gizmo="rotate" title="旋轉 (E)">旋轉 E</button>
+              <button data-gizmo="scale" title="縮放 (R)">縮放 R</button>
+              <button id="btn-touch-ik-mode" title="iPad／觸控拉關節模式：單指或 Apple Pencil 直接拖曳藍球／綠球調姿勢，拖空白處可轉視角">👆 拉關節</button>
+              <button id="btn-brush-mode" title="3D 表面畫筆：直接在物件／圖片表面畫記號，會自動跟著物件移動！">✏️ 畫筆</button>
+            </div>
+            <div class="pill-group">
+              <button id="ov-thirds" class="active" title="三分構圖線">三分線</button>
+              <button id="ov-safe" title="安全框">安全框</button>
+              <button id="ov-grid" class="active" title="地板網格">網格</button>
+              <button id="ov-ruler" class="active" title="顯示 1.70m 人偶身高標尺參考線">1.7m 標尺</button>
+              <button id="ov-helpers" class="active" title="顯示 3D 機位與燈光標示">標示</button>
+              <button id="ov-floor" class="active" title="顯示舞台地板">地板</button>
+              <button id="ov-walls" title="顯示攝影棚陰影牆">棚牆</button>
+              <button id="ov-dof" title="即時光圈景深預覽 (DoF)">景深</button>
+              <button id="ov-paths" class="active" title="顯示 3D 移動路徑與箭頭">路徑</button>
+              <button id="ov-export-paths" title="拍 PNG / 匯出 MP4 時也包含 3D 路徑箭頭（給 AI 看走向）">匯出含箭頭</button>
+              <button id="ov-pip" class="active" title="顯示成片監看小窗">小窗</button>
+            </div>
+          </div>
+
+          <!-- PiP Program Monitor overlay frame (aligned dynamically with WebGL scissor rect) -->
+          <div id="pip-overlay" class="pip-overlay" title="點擊切換至全畫面成片機位視角 (V)">
+            <div class="pip-header">
+              <span class="pip-badge"><i class="live-dot"></i> PGM</span>
+              <div class="pip-header-right">
+                <span id="pip-cam-name" class="pip-cam-name">CAM 1</span>
+                <button id="btn-add-pip" class="pip-add-btn" title="在下方新增一個獨立機位預覽小窗（最多 3 格）">＋</button>
+              </div>
+            </div>
+            <div class="pip-guides" id="pip-guides"></div>
+            <div class="pip-footer">點擊進入成片視角</div>
+          </div>
+          <!-- Extra stacked PiP monitors (up to 3, independently selectable camera & closable) -->
+          <div id="extra-pips-container"></div>
+
+          <!-- Full Program View Composition Overlay -->
+          <div id="brush-toolbar" class="hidden" style="position:absolute;top:46px;left:50%;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(15,23,42,0.92);border:1px solid rgba(56,189,248,0.45);box-shadow:0 6px 20px rgba(0,0,0,0.45);font-size:11px;color:#e2e8f0;">
+            <span style="font-weight:700;color:#38bdf8;">✏️ 表面畫筆</span>
+            <input type="color" id="brush-color" value="#ef4444" title="筆刷顏色" style="width:24px;height:22px;border:none;background:none;cursor:pointer;" />
+            <div id="brush-quick-colors" style="display:flex;gap:3px;">
+              <button class="mini-icon-btn" data-bcol="#ef4444" style="background:#ef4444;width:16px;height:16px;border-radius:50%;" title="紅"></button>
+              <button class="mini-icon-btn" data-bcol="#facc15" style="background:#facc15;width:16px;height:16px;border-radius:50%;" title="黃"></button>
+              <button class="mini-icon-btn" data-bcol="#ffffff" style="background:#ffffff;width:16px;height:16px;border-radius:50%;" title="白"></button>
+              <button class="mini-icon-btn" data-bcol="#0f172a" style="background:#0f172a;border:1px solid #94a3b8;width:16px;height:16px;border-radius:50%;" title="黑"></button>
+              <button class="mini-icon-btn" data-bcol="#38bdf8" style="background:#38bdf8;width:16px;height:16px;border-radius:50%;" title="藍"></button>
+            </div>
+            <label style="display:flex;align-items:center;gap:4px;">粗細
+              <input type="range" id="brush-radius" min="0.005" max="0.06" step="0.003" value="0.015" style="width:68px;" />
+            </label>
+            <label style="display:flex;align-items:center;gap:3px;cursor:pointer;" title="勾選後，筆畫會從目前時間軸秒數才開始出現">
+              <input type="checkbox" id="brush-from-now" checked />從此秒顯示
+            </label>
+            <button id="btn-brush-exit" class="btn btn-xs btn-danger">完成</button>
+          </div>
+          <div id="program-frame-overlay" class="program-frame-overlay hidden">
+            <div class="frame-thirds" id="frame-thirds">
+              <span class="v1"></span><span class="v2"></span>
+              <span class="h1"></span><span class="h2"></span>
+            </div>
+            <div class="frame-safe" id="frame-safe"></div>
+            <div class="frame-badge">
+              <span class="live-dot"></span>
+              <span id="program-cam-badge">PGM • CAM 1</span>
+            </div>
+          </div>
+
+          <!-- Live Recording HUD Banner -->
+          <div id="rec-hud" class="rec-hud hidden">
+            <span class="rec-dot pulse"></span>
+            <span>即時導播錄影中</span>
+            <strong id="rec-timer">00:00.0</strong>
+            <span class="rec-tip">按 1-9 即時切換機位</span>
+          </div>
+
+          <!-- Subtle XYZ Axis Legend -->
+          <div id="axis-legend" class="axis-legend" title="目前座標軸方向與色彩對應">
+            <span class="axis-tag x">X 左右</span>
+            <span class="axis-tag y" id="axis-legend-y">Y 前後</span>
+            <span class="axis-tag z" id="axis-legend-z">Z 上下</span>
+          </div>
+
+          <!-- Blender-style Transparent 3D Viewport Orientation Compass (top-left) -->
+          <div id="view-compass-wrap" class="view-compass-wrap" title="3D 方向羅盤｜右側數字鍵：4(-X) / 6(+X) / 2(-Y) / 8(+Y) / 0(+Z) / .(-Z)">
+            <canvas id="view-compass-canvas" width="92" height="92"></canvas>
+          </div>
+
+          <!-- Drag & Drop Full Overlay -->
+          <div id="drop-overlay" class="drop-overlay hidden">
+            <div class="drop-card">
+              <div class="drop-icon">📦</div>
+              <div class="drop-title">放開滑鼠即可匯入素材</div>
+              <div class="drop-sub">支援 .glb / .gltf（含動畫）、.vrm 角色、.hdr 環境光、PNG/JPG 背景圖</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Director Camera Switcher Bar -->
+        <div class="switcher-bar">
+          <div class="switcher-cams" id="switcher-cams"></div>
+          <div class="switcher-tools">
+            <div class="segmented segmented-sm" id="transition-switch" title="切換鏡頭轉場方式">
+              <button data-trans="cut" class="active">⚡ 硬切</button>
+              <button data-trans="smooth">🌊 平滑</button>
+            </div>
+            <button id="btn-sync-cam" class="btn btn-xs btn-soft" title="將目前的自由導演視角套用到作用中機位 (K)">📍 同步視角</button>
+            <button id="btn-aim-cam" class="btn btn-xs btn-soft" title="讓目前機位對準選取物件">🎯 對準物件</button>
+            <button id="btn-add-cam" class="btn btn-xs btn-accent" title="依目前視角新增一台虛擬機位">+ 新機位</button>
+          </div>
+        </div>
+
+        <!-- Bottom Timeline Panel -->
+        <div class="timeline-panel">
+          <div class="timeline-controls">
+            <div class="tl-left">
+              <button id="btn-tl-start" class="btn btn-icon" title="回到開頭">⏮</button>
+              <button id="btn-tl-play" class="btn btn-play" title="播放 / 暫停 (空白鍵)">▶ 播放</button>
+              <button id="btn-tl-loop" class="btn btn-icon active" title="循環播放">🔁</button>
+              <span id="tl-timecode" class="timecode">00:00.00 / 00:08.00</span>
+            </div>
+            <div class="tl-right">
+              <label class="inline-check" title="只顯示目前選中物件/機位的關鍵影格">
+                <input type="checkbox" id="chk-kf-filter" />
+                <span>只看選中</span>
+              </label>
+              <label class="inline-check" title="播放或匯出時自動依照切鏡軌切換機位">
+                <input type="checkbox" id="chk-use-cuts" checked />
+                <span>自動切鏡</span>
+              </label>
+              <label class="inline-num">
+                <span>秒數</span>
+                <input type="number" id="inp-duration" min="1" max="120" step="0.5" value="8" />
+              </label>
+              <button id="btn-add-cut" class="btn btn-xs btn-soft" title="在目前時間點插入目前機位的切鏡點">✂️ 切鏡</button>
+              <button id="btn-add-kf" class="btn btn-xs btn-accent" title="為目前作用中的鏡頭記錄 ▲ 鏡頭影格（位置 / 注視點 / 焦距 / 傾角）">▲ 鏡頭影格</button>
+              <button id="btn-add-pose-kf" class="btn btn-xs btn-accent" title="將目前選中人偶／物件在此時間點的姿勢與位置記錄到時間軸（◆ 關鍵影格）">◆ 姿勢影格</button>
+              <button id="btn-paste-kf" class="btn btn-xs btn-soft" title="將已複製的關鍵影格貼上到目前時間軸位置" disabled>📌 貼上</button>
+            </div>
+          </div>
+
+          <div class="timeline-tracks" id="timeline-tracks">
+            <div class="tl-ruler" id="tl-ruler"></div>
+            <div class="tl-row">
+              <div class="tl-track-label">機位 / 鏡頭</div>
+              <div class="tl-track-lane" id="tl-cuts-lane"></div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-track-label">物件影格</div>
+              <div class="tl-track-lane" id="tl-kf-lane"></div>
+            </div>
+            <div class="tl-row hidden" id="tl-motion-row">
+              <div class="tl-track-label">循環動作</div>
+              <div class="tl-track-lane" id="tl-motion-lane"></div>
+            </div>
+            <div class="tl-row hidden" id="tl-paths-row">
+              <div class="tl-track-label">空間路徑線</div>
+              <div class="tl-track-lane" id="tl-paths-lane"></div>
+            </div>
+            <div class="tl-row hidden" id="tl-opacity-row">
+              <div class="tl-track-label">透明度</div>
+              <div class="tl-track-lane" id="tl-opacity-lane"></div>
+            </div>
+            <div class="tl-playhead" id="tl-playhead">
+              <div class="tl-playhead-head"></div>
+              <div class="tl-playhead-line"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Inspector Panel -->
+      <aside class="panel panel-right">
+        <div class="inspector-tabs" id="inspector-tabs">
+          <button data-tab="stage" class="active">物件</button>
+          <button data-tab="pose">動作</button>
+          <button data-tab="camera">鏡頭</button>
+          <button data-tab="light">燈光</button>
+          <button data-tab="prompt">提示詞</button>
+          <button data-tab="export">匯出</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 2D Pen Tool Silhouette to 3D White-Model Extrude Modal -->
+  <div id="extrude-modal" class="modal-backdrop hidden">
+    <div id="extrude-modal-card" class="modal-card" style="width:min(540px,94vw);height:min(480px,88vh);min-width:420px;min-height:400px;max-width:96vw;max-height:94vh;resize:both;overflow:hidden;display:flex;flex-direction:column;">
+      <div class="modal-title" style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+        <span>✒️ 2D 鋼筆節點 → 一鍵生成 3D 白模</span>
+        <div style="display:flex;gap:4px;">
+          <button id="btn-extrude-maximize" class="btn btn-xs btn-ghost" title="切換最大化／預設大小">⛶</button>
+          <button id="btn-close-extrude" class="btn btn-xs btn-ghost">✕</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;">
+        <div class="card-hint" style="flex-shrink:0;">
+          <b>點一下</b>＝直線節點｜<b>按住拖曳</b>＝拉出貝茲弧線｜<b>拖曳藍點／橘柄</b>＝微調｜<b>雙擊節點</b>＝尖角↔平滑｜<b>拖右下角可自由拉大視窗</b>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;flex-shrink:0;">
+          <button id="btn-extrude-bg" class="btn btn-xs btn-soft" title="選擇圖片墊在畫板下方照著描（也可直接 Ctrl+V 貼上截圖！）">🖼️ 墊參考圖</button>
+          <input type="file" id="extrude-bg-file" accept="image/*" style="display:none;" />
+          <label style="flex:1;display:flex;align-items:center;gap:4px;">
+            底圖透明 <input type="range" id="extrude-bg-opacity" min="0" max="100" step="5" value="45" style="flex:1;" />
+            <span id="extrude-bg-opacity-val" style="min-width:30px;">45%</span>
+          </label>
+          <button id="btn-extrude-bg-clear" class="btn btn-xs btn-ghost" title="移除參考底圖">✕</button>
+        </div>
+        <canvas id="extrude-canvas" width="480" height="300" style="width:100%;flex:1;min-height:200px;background:#0f172a;border:1px solid #334155;border-radius:8px;cursor:crosshair;display:block;"></canvas>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;flex-shrink:0;">
+          <label style="flex:1;display:flex;align-items:center;gap:6px;">
+            厚度 <input type="range" id="extrude-depth" min="0.04" max="0.60" step="0.02" value="0.16" style="flex:1;" />
+            <span id="extrude-depth-val">0.16m</span>
+          </label>
+          <input type="color" id="extrude-color" value="#cbd5e1" title="模型顏色" style="width:28px;height:24px;border:none;background:none;cursor:pointer;" />
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button id="btn-extrude-undo" class="btn btn-soft" style="flex:1;">↩ 復原點</button>
+          <button id="btn-extrude-clear" class="btn btn-soft" style="flex:1;">🗑 清除</button>
+          <button id="btn-extrude-create" class="btn btn-primary" style="flex:2;">✨ 生成 3D 白模</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="file-model" accept=".glb,.gltf,.vrm" hidden />
+  <input type="file" id="file-image-plane" accept="image/png,image/jpeg,image/webp,image/gif,.gif" hidden />
+  <input type="file" id="file-backdrop-img" accept="image/*" hidden />
+  <input type="file" id="file-hdri" accept=".hdr" hidden />
+  <input type="file" id="file-project" accept=".json" hidden />
+
+  <!-- Keyframe Color Picker Popover -->
+  <div id="kf-color-popover" class="kf-color-popover hidden"></div>
+
+  <!-- 3D Path Right-Click Context Menu & Double-Click Seconds Input -->
+  <div id="path-context-menu" class="kf-color-popover hidden"></div>
+
+  <!-- Local Ollama AI Director Modal -->
+  <div id="ai-director-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="width:min(660px,92vw);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:10px;">
+      <div class="modal-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>🤖 本機 AI 排戲（直連 Ollama）</span>
+        <button id="btn-ai-close" class="btn btn-xs btn-ghost">✕</button>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="ai-ollama-status" style="font-size:12px;color:#94a3b8;">偵測中...</span>
+        <button id="btn-ai-start-ollama" class="btn btn-xs btn-accent hidden">▶ 啟動本機 Ollama</button>
+        <div style="flex:1"></div>
+        <label style="font-size:12px;color:#cbd5e1;">模型</label>
+        <select id="ai-model-select" class="compact-select">
+          <option value="gemma4:26b" selected>gemma4:26b</option>
+        </select>
+      </div>
+
+      <label class="inline-check" style="font-size:12px;color:#e2e8f0;">
+        <input type="checkbox" id="ai-keep-room" />
+        <span>🏠 保留目前房間與家具，只請 AI 新增角色、3D 路徑與機位（適合已有空間基底時勾選）</span>
+      </label>
+
+      <div id="ai-sample-prompts" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-xs btn-soft" data-sample="總長 10 秒：放一張書桌在 [1.5, 0, 0]。紅人偶小明 0~4 秒從 [-2.5, 0, 0.5] 走到書桌前 [0.5, 0, 0.5]（自動走路），在書桌旁停留 1.5 秒，再從 5.5~8.5 秒走往 [-1.5, 0, -2]。設 CAM1 全景與 CAM2 近景並在 4 秒切鏡，使用倫勃朗光。">範例 1：走到書桌停留再離開</button>
+        <button class="btn btn-xs btn-soft" data-sample="總長 8 秒：兩個人偶（紅與綠）在中央面對面交談（紅人偶站 [-0.7, 0, 0] 朝右，綠人偶站 [0.7, 0, 0] 朝左）。0~4 秒 CAM1 拍紅人偶過肩鏡頭，4~8 秒切 CAM2 拍綠人偶反打鏡頭，使用青橙電影光。">範例 2：雙人過肩正反打</button>
+      </div>
+
+      <textarea
+        id="ai-prompt-input"
+        class="prompt-output"
+        style="min-height:115px;font-size:13px;"
+        placeholder="輸入你的劇情、秒數、角色動線、機位與燈光（例如：紅人偶 0~4 秒從左邊走進來停在桌前拿東西，再走開；4 秒切近景，用倫勃朗光）"
+      ></textarea>
+
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label class="btn btn-xs btn-soft" style="cursor:pointer;">
+          🖼️ 附加平面圖 / 動線草圖（選填，支援 gemma4 看圖）
+          <input type="file" id="ai-image-input" accept="image/png,image/jpeg,image/webp" hidden />
+        </label>
+        <button id="btn-ai-clear-img" class="btn btn-xs btn-danger hidden">移除附圖</button>
+        <img id="ai-image-preview" class="hidden" style="max-height:64px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);" />
+      </div>
+
+      <div id="ai-gen-status" style="font-size:12px;color:#94a3b8;min-height:18px;"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="btn-ai-generate" class="btn btn-primary">✨ 開始本機 AI 排戲</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Storyboard Export Modal -->
+  <div id="storyboard-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="width:min(760px,92vw);max-height:85vh;display:flex;flex-direction:column;gap:10px;">
+      <div class="modal-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>📋 全機位／時間軸分鏡提示詞表</span>
+        <button id="btn-sb-close" class="btn btn-xs btn-ghost">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="segmented segmented-sm" id="sb-mode-switch">
+          <button data-sbmode="cameras" class="active">依全部機位 (CAM 1-N)</button>
+          <button data-sbmode="timeline">依時間軸切鏡與移動</button>
+        </div>
+        <button id="btn-sb-copy" class="btn btn-xs btn-primary">📋 複製分鏡表</button>
+        <button id="btn-sb-download" class="btn btn-xs btn-secondary">💾 下載 .md</button>
+      </div>
+      <textarea id="sb-output" class="prompt-output" style="min-height:360px;flex:1;font-size:12px;" readonly></textarea>
+    </div>
+  </div>
+
+  <!-- Export Progress Modal -->
+  <div id="export-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title">🎬 正在逐幀算圖並封裝 MP4</div>
+      <div class="modal-sub" id="export-status-text">準備編碼器...</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="export-progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="modal-meta">
+        <span id="export-frame-text">0 / 0 幀</span>
+        <span id="export-pct-text">0%</span>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-export-cancel" class="btn btn-secondary">取消算圖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Code Modeling Modal (Three.js — No Blender Required) -->
+  <div id="code-model-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="width:min(780px,94vw);max-height:90vh;display:flex;flex-direction:column;gap:10px;">
+      <div class="modal-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>🧩 AI 代碼建模 (Three.js · 免開 Blender)</span>
+        <button id="btn-code-model-close" class="btn btn-xs btn-ghost">✕</button>
+      </div>
+      <div style="font-size:12px;color:#94a3b8;line-height:1.5;">
+        把參考圖丟給 DeepSeek / Grok / Claude，貼入產出的 Three.js 代碼，0.1 秒直接生成進場景（支援 <code>RoundedBoxGeometry</code> 圓角方塊、自動存檔與匯出 GLB）。
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <input id="code-model-name" type="text" class="text-input" style="flex:1;min-width:160px;" placeholder="模型名稱（例如：現代扶手椅）" value="AI 白模道具" />
+        <button id="btn-copy-ai-model-prompt" class="btn btn-xs btn-primary" title="複製專用提示詞貼給 DeepSeek / Grok">📋 複製 AI 建模提示詞</button>
+        <button id="btn-sample-armchair" class="btn btn-xs btn-soft">🪑 範例：現代扶手椅</button>
+        <button id="btn-sample-lamp" class="btn btn-xs btn-soft">💡 範例：現代檯燈</button>
+      </div>
+      <textarea
+        id="code-model-input"
+        class="prompt-output"
+        style="min-height:300px;flex:1;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.45;resize:vertical;"
+        placeholder="// 貼上 DeepSeek / AI 產出的 Three.js 代碼（直接把 Mesh 加到 group 即可：group.add(mesh)）"
+      ></textarea>
+      <div id="code-model-error" style="font-size:12px;color:#f87171;min-height:16px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="btn-code-model-clear" class="btn btn-secondary">清空</button>
+        <button id="btn-code-model-run" class="btn btn-primary">✨ 生成並加入場景</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standalone Mannequin Pose Studio Modal (Isolated 3D Viewport + Onion Skin + Reference Image) -->
+  <div id="pose-studio-modal" class="modal-backdrop hidden">
+    <div id="pose-studio-card" class="modal-card" style="width:min(920px,94vw);height:min(760px,90vh);display:flex;flex-direction:column;gap:8px;resize:both;overflow:hidden;min-width:520px;min-height:480px;">
+      <div class="modal-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span id="ps-title">🧍 獨立人偶動作工作室</span>
+        <div style="display:flex;gap:4px;">
+          <button id="btn-ps-max" class="btn btn-xs btn-ghost" title="切換最大化視窗">⛶</button>
+          <button id="btn-ps-close" class="btn btn-xs btn-ghost">✕</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;color:#94a3b8;">
+        <span id="ps-time-info">目前時間：0.00s</span>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+          <button id="btn-ps-touch-ik" class="btn btn-xs btn-soft" title="開啟後可用手指／Apple Pencil／滑鼠左鍵直接拖拉藍球與綠球調姿勢">👆 觸控拉關節</button>
+          <button class="btn btn-xs btn-soft" data-ps-view="front">正面</button>
+          <button class="btn btn-xs btn-soft" data-ps-view="left">左側</button>
+          <button class="btn btn-xs btn-soft" data-ps-view="right">右側</button>
+          <button class="btn btn-xs btn-soft" data-ps-view="back">背面</button>
+          <button class="btn btn-xs btn-soft" data-ps-view="top">俯視</button>
+          <button class="btn btn-xs btn-soft" data-ps-view="iso">自由 3D</button>
+        </div>
+      </div>
+
+      <!-- Onion Skin & Reference Underlay Toolbar -->
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);font-size:11px;color:#cbd5e1;">
+        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="ps-onion-prev" checked />
+          <span style="color:#38bdf8;">👻 上一幀殘影</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="ps-onion-next" />
+          <span style="color:#34d399;">下一幀殘影</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;" title="勾選後殘影依真實走位偏移；取消則原地重疊方便對比肢體幅度">
+          <input type="checkbox" id="ps-onion-offset" />
+          <span>依真實位置偏移</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span>殘影透明</span>
+          <input type="range" id="ps-onion-opacity" min="0" max="80" value="35" style="width:72px;" />
+          <span id="ps-onion-opacity-val" style="min-width:28px;">35%</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;margin-left:auto;">
+          <label class="btn btn-xs btn-soft" style="cursor:pointer;" title="上傳或按 Ctrl+V 貼上參考圖當背景">
+            🖼️ 墊參考圖
+            <input type="file" id="ps-bg-file" accept="image/png,image/jpeg,image/webp" hidden />
+          </label>
+          <input type="range" id="ps-bg-opacity" min="5" max="90" value="40" style="width:62px;" />
+          <span id="ps-bg-opacity-val" style="min-width:28px;">40%</span>
+          <button id="ps-bg-clear" class="btn btn-xs btn-ghost hidden" title="清除底圖">✕</button>
+        </div>
+      </div>
+
+      <!-- Isolated 3D Canvas Area -->
+      <div id="ps-canvas-wrap" style="position:relative;flex:1;min-height:260px;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 40%, #1e293b 0%, #0f172a 100%);border:1px solid rgba(148,163,184,0.22);">
+        <img id="ps-bg-img" class="hidden" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;opacity:0.4;" />
+        <canvas id="ps-canvas" style="position:relative;z-index:2;width:100%;height:100%;display:block;"></canvas>
+        <div style="position:absolute;left:10px;bottom:8px;z-index:3;font-size:11px;color:#94a3b8;background:rgba(15,23,42,0.72);padding:3px 8px;border-radius:6px;pointer-events:none;">
+          右鍵拖藍球／綠球＝直接移動關節（Shift＋右鍵＝推拉前後深度）｜左鍵拖＝旋轉視角｜滾輪＝縮放｜Ctrl+V＝貼參考圖
+        </div>
+      </div>
+
+      <!-- Built-in Mini Timeline Bar (scrub, play, record/delete keyframes without closing!) -->
+      <div style="display:flex;flex-direction:column;gap:5px;padding:6px 8px;border-radius:8px;background:rgba(15,23,42,0.68);border:1px solid rgba(148,163,184,0.22);">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:#e2e8f0;">
+          <button id="btn-ps-play" class="btn btn-xs btn-primary" style="min-width:56px;" title="在獨立視窗內直接播放預覽此人偶動作">▶ 播放</button>
+          <button id="btn-ps-prev-kf" class="btn btn-xs btn-soft" title="跳至上一個關鍵影格">◀ 上一格</button>
+          <button id="btn-ps-next-kf" class="btn btn-xs btn-soft" title="跳至下一個關鍵影格">下一格 ▶</button>
+          <span id="ps-tl-time" style="font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;min-width:94px;">0.00s / 8.00s</span>
+          <div style="margin-left:auto;display:flex;gap:4px;">
+            <button id="btn-ps-rec-kf" class="btn btn-xs btn-accent" title="不關視窗直接在此秒數記錄關鍵影格，接著拖時間軸繼續調下一秒！">◆ 記此秒影格</button>
+            <button id="btn-ps-del-kf" class="btn btn-xs btn-soft" title="刪除此人偶在目前時間點附近的關鍵影格">🗑 刪此秒</button>
+          </div>
+        </div>
+        <div style="position:relative;height:22px;display:flex;align-items:center;">
+          <input type="range" id="ps-tl-slider" min="0" max="8" step="0.02" value="0" style="width:100%;margin:0;position:relative;z-index:2;cursor:pointer;" />
+          <div id="ps-tl-markers" style="position:absolute;left:6px;right:6px;top:0;bottom:0;pointer-events:none;z-index:3;"></div>
+        </div>
+      </div>
+
+      <!-- Quick Pose Controls Bar -->
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:#cbd5e1;">
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span>重心高</span>
+          <input type="range" id="ps-hips-y" min="0.35" max="1.35" step="0.01" value="0.96" style="width:90px;" />
+          <span id="ps-hips-y-val" style="min-width:42px;">0.96 m</span>
+        </div>
+        <button id="btn-ps-mirror-swap" class="btn btn-xs btn-soft">🪞 左右互換</button>
+        <button id="btn-ps-mirror-lr" class="btn btn-xs btn-soft">左→右</button>
+        <button id="btn-ps-mirror-rl" class="btn btn-xs btn-soft">右→左</button>
+        <button id="btn-ps-reset" class="btn btn-xs btn-soft">↺ 站立重置</button>
+        <div id="ps-finger-bar" class="hidden" style="display:flex;align-items:center;gap:6px;margin-left:auto;">
+          <span>✋左手</span>
+          <select id="ps-gesture-left" class="compact-select" style="width:86px;"></select>
+          <span>🤚右手</span>
+          <select id="ps-gesture-right" class="compact-select" style="width:86px;"></select>
+        </div>
+      </div>
+
+      <!-- Bottom Action Buttons -->
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;">
+          <button id="btn-ps-save-lib" class="btn btn-secondary">💾 存靜態姿勢</button>
+          <button id="btn-ps-save-dyn" class="btn btn-secondary" title="將這隻人偶在時間軸記好的多格動作打包成永久動態模板">🎬 存整段動態模板</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="btn-ps-apply" class="btn btn-secondary">✓ 套用並關閉</button>
+          <button id="btn-ps-apply-kf" class="btn btn-primary">◆ 記影格並關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
