@@ -2556,8 +2556,12 @@ export class StudioUI {
   }
 
   updatePlayButtonUI() {
-    const playing = store.state.timeline.playing;
-    this.dom.btnTlPlay.textContent = playing ? '⏸ 暫停' : '▶ 播放';
+    const playing = Boolean(store.state.timeline.playing);
+    const nextState = playing ? '1' : '0';
+    if (this.dom.btnTlPlay.dataset.playState !== nextState) {
+      this.dom.btnTlPlay.dataset.playState = nextState;
+      this.dom.btnTlPlay.textContent = playing ? '⏸ 暫停' : '▶ 播放';
+    }
   }
 
   updateRecordingUI() {

@@ -415,7 +415,11 @@ export function createPoseStudio(engine) {
       tlTimeLabel.textContent = `${curT.toFixed(2)}s / ${dur.toFixed(2)}s`;
     }
     if (playBtn) {
-      playBtn.textContent = isPlaying ? '⏸ 暫停' : '▶ 播放';
+      const nextState = isPlaying ? '1' : '0';
+      if (playBtn.dataset.playState !== nextState) {
+        playBtn.dataset.playState = nextState;
+        playBtn.textContent = isPlaying ? '⏸ 暫停' : '▶ 播放';
+      }
     }
     if (tlMarkers) {
       tlMarkers.innerHTML = '';
